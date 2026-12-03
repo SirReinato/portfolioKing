@@ -71,6 +71,7 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 - `Portfolio.jsx` mantém o projeto selecionado e controla a abertura do `ProjectModal`. Em mudanças nesse fluxo, preserve o fechamento por botão, clique no fundo e Escape, a animação de saída e a liberação da rolagem.
 - O Spotlight do `ProjectCard` fica reservado a Peças Mozi (ID `2`). Os cards abrem os detalhes por clique, toque e teclado. Preserve o foco visível no controle do card.
 - A SPA usa âncoras e mantém o catálogo em arquivos locais. O Worker serve os assets de `dist/` e executa `POST /api/telemetria`. A configuração `TELEMETRY_ORIGIN` fica no Wrangler e `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` são Secrets do Worker. Qualquer valor com prefixo `VITE_` fica exposto no cliente.
+- O Cloudflare Workers Builds publica a produção a partir da `main` com `npm run build` e `npx --yes wrangler@4.170.0 deploy --config ./wrangler.jsonc`. A configuração versionada inclui o módulo do Worker, os assets e a rota de telemetria. Preserve esse arquivo como fonte do deploy automático.
 - Use `data-telemetry` nos controles registrados. Os projetos usam `details:<id>`, `site:<id>` e `repo:<id>`. A API valida os IDs pelo catálogo. Preserve a preferência DNT/GPC, o cronômetro pausado com a aba oculta e o comprovante assinado em memória.
 
 ## Conteúdo, componentes e estilos
@@ -113,3 +114,4 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | 2026-12-03 | Adaptação da telemetria para o Worker portfolioking no domínio francalabs.dev, com Web Crypto, assets estáticos e limite de requisições. |
 | 2026-12-03 | Atualização do e-mail profissional e do endereço canônico do portfólio nos dois PDFs do currículo. |
 | 2026-12-03 | N1 GuidePro, CVCerto e Livro de Receitas 3.0 nos destaques do currículo e da vitrine. Peças Mozi e Guia Econômico em Estudos de caso, com os repositórios privados fora do catálogo. |
+| 2026-12-03 | Correção do deploy automático do Workers Builds para usar o wrangler.jsonc versionado e manter a rota e os Secrets da telemetria. |
