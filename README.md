@@ -35,11 +35,14 @@ O título do Hero tem uma passagem de brilho em Full-Stack. Na vitrine, o card d
 
 ### Projetos em destaque
 
-- **Peças Mozi** reúne triagem de documentos, cálculos, geração assistida por IA, revisão humana e exportação para Word.
 - **N1 GuidePro** conecta documentação de suporte a busca, APIs e Supabase.
-- **Guia Econômico** integra um painel financeiro a autenticação, persistência e entrada de despesas por webhook.
+- **CVCerto** usa React, TypeScript e Supabase para organizar o currículo mestre, analisar vagas e gerar PDFs. O destaque aponta para o repositório.
+- **Livro de Receitas 3.0** oferece um catálogo com filtros, cálculo de porções e modo de preparo com timer.
+
+**Peças Mozi** e **Guia Econômico** aparecem em Estudos de caso. Seus detalhes descrevem os fluxos de automação de documentos e de controle financeiro.
 
 O cabeçalho (desktop e mobile) e o Hero baixam diretamente o currículo em PDF, com o perfil full-stack e os mesmos três projetos em destaque, na ordem da vitrine.
+No PDF, o endereço do portfólio é `https://francalabs.dev` e o e-mail profissional é `rfranca.lima@francalabs.dev`.
 
 ## 🛠️ Tecnologias Utilizadas
 

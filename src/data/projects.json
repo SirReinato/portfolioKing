@@ -1,15 +1,7 @@
 [
   {
-    "id": 2,
-    "nome": "Peças Mozi",
-    "subtitulo": "Next.js • TypeScript • IA",
-    "descricao": "Automação de petições trabalhistas, da triagem de documentos à exportação para Word. O fluxo reúne regras de cálculo, geração assistida por IA e revisão humana, com autenticação, permissões e armazenamento de dados.",
-    "path": "/portfolio/pecasMozi.png",
-    "url": "https://pecas-mozi.vercel.app/",
-    "repo": "https://github.com/SirReinato/pecasMozi"
-  },
-  {
     "id": 0,
+    "grupo": "destaque",
     "nome": "N1 GuidePro",
     "subtitulo": "Next.js • Supabase • APIs",
     "descricao": "Base de conhecimento para suporte N1 com busca, tutoriais, rotas de API e dados no Supabase. O fluxo de moderação permite revisar conteúdo gerado com IA antes da publicação.",
@@ -18,22 +10,39 @@
     "repo": "https://github.com/SirReinato/n1_guide_pro"
   },
   {
-    "id": 1,
-    "nome": "Guia Econômico",
-    "subtitulo": "React 19 • Firebase • Webhooks",
-    "descricao": "Painel de finanças pessoais com autenticação, armazenamento de dados e registro automático de despesas via webhook. A interface mostra o orçamento pela regra 50/30/20 e a projeção de saldo.",
-    "path": "/portfolio/guiaEconomico.png",
-    "url": "https://guia-economico.vercel.app/",
-    "repo": "https://github.com/SirReinato/guiaEconomico-"
+    "id": 9,
+    "grupo": "destaque",
+    "nome": "CVCerto",
+    "subtitulo": "React • TypeScript • Supabase",
+    "descricao": "Aplicação para organizar um currículo mestre e acompanhar candidaturas. A interface usa React, TypeScript e Vite. O Supabase fornece autenticação, PostgreSQL e Edge Functions que integram Gemini para analisar vagas. A geração de currículos em PDF usa React PDF, e as candidaturas são organizadas em um quadro Kanban.",
+    "path": "/portfolio/cvCerto.png",
+    "repo": "https://github.com/SirReinato/CVCerto"
   },
   {
     "id": 3,
+    "grupo": "destaque",
     "nome": "Livro de Receitas 3.0",
     "subtitulo": "React 19 • Vite • Tailwind CSS",
     "descricao": "Evolução do guia culinário com Modo Cozinhar e timer integrado, calculadora inteligente de porções, checklist de ingredientes e busca em tempo real.",
     "path": "/portfolio/livroReceitas3.png",
     "url": "https://livro-de-receitas-3.vercel.app/",
     "repo": "https://github.com/SirReinato/livroDeReceitas-3.0"
+  },
+  {
+    "id": 2,
+    "grupo": "estudo-de-caso",
+    "nome": "Peças Mozi",
+    "subtitulo": "Next.js • TypeScript • IA",
+    "descricao": "O projeto reúne em um só fluxo a preparação de petições trabalhistas, da triagem dos documentos à exportação para Word. A aplicação aplica regras de cálculo, usa IA para auxiliar na geração de texto e mantém a revisão humana antes da exportação. Autenticação e permissões controlam o acesso aos documentos.",
+    "path": "/portfolio/pecasMozi.png"
+  },
+  {
+    "id": 1,
+    "grupo": "estudo-de-caso",
+    "nome": "Guia Econômico",
+    "subtitulo": "React 19 • Firebase • Webhooks",
+    "descricao": "O painel ajuda a acompanhar despesas, orçamento e saldo projetado. A interface usa React e organiza o orçamento pela regra 50/30/20. O Firebase cuida da autenticação e do armazenamento, e a integração por webhook registra despesas automaticamente.",
+    "path": "/portfolio/guiaEconomico.png"
   },
   {
     "id": 4,

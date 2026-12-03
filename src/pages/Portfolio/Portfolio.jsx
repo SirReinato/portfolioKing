@@ -30,12 +30,26 @@ const SectionTitle = styled(motion.h2)`
   }
 `;
 
-const ProjectsGrid = styled(motion.div)`
+const ProjectGroupStl = styled.section`
+  max-width: 1200px;
+  margin: 0 auto;
+
+  & + & {
+    margin-top: 48px;
+  }
+`;
+
+const ProjectGroupTitleStl = styled.h3`
+  margin: 0 0 16px;
+  color: ${({ theme }) => theme.colors.textHighlight};
+  font-family: ${({ theme }) => theme.fonts.heading};
+  font-size: 1.35rem;
+`;
+
+const ProjectsGridStl = styled(motion.div)`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
 
   @media (max-width: 480px) {
     grid-template-columns: 1fr;
@@ -102,6 +116,14 @@ const cardVariants = {
    ============================ */
 
 const spotlightProjectId = 2;
+const projectGroups = [
+  { key: 'destaque', title: 'Projetos em destaque' },
+  { key: 'estudo-de-caso', title: 'Estudos de caso' },
+  { key: 'outros', title: 'Outros projetos' },
+].map((group) => ({
+  ...group,
+  projects: projects.filter((project) => (project.grupo ?? 'outros') === group.key),
+}));
 
 const Portfolio = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -132,21 +154,30 @@ const Portfolio = () => {
         {/* Título da seção */}
         <SectionTitle variants={titleVariants}>Portfólio</SectionTitle>
 
-        {/* Grid de cards com stagger animation */}
-        <ProjectsGrid variants={gridVariants}>
-          {projects.map((project) => (
-            <motion.div key={project.id} variants={cardVariants}>
-              <ProjectCard
-                projectId={project.id}
-                path={project.path}
-                nome={project.nome}
-                subtitulo={project.subtitulo}
-                spotlight={project.id === spotlightProjectId}
-                onClick={() => handleCardClick(project)}
-              />
-            </motion.div>
-          ))}
-        </ProjectsGrid>
+        {projectGroups.map((group) => (
+          <ProjectGroupStl key={group.key} aria-labelledby={`portfolio-${group.key}`}>
+            <ProjectGroupTitleStl id={`portfolio-${group.key}`}>{group.title}</ProjectGroupTitleStl>
+            <ProjectsGridStl
+              variants={gridVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >
+              {group.projects.map((project) => (
+                <motion.div key={project.id} variants={cardVariants}>
+                  <ProjectCard
+                    projectId={project.id}
+                    path={project.path}
+                    nome={project.nome}
+                    subtitulo={project.subtitulo}
+                    spotlight={project.id === spotlightProjectId}
+                    onClick={() => handleCardClick(project)}
+                  />
+                </motion.div>
+              ))}
+            </ProjectsGridStl>
+          </ProjectGroupStl>
+        ))}
       </motion.div>
 
       {/* Modal do projeto selecionado */}
