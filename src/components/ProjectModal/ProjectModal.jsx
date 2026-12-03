@@ -255,28 +255,30 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
                 </ModalDescription>
               )}
 
-              {/* Botões de ação */}
-              <ButtonGroup>
-                <ActionButton
-                  href={project.repo || 'https://github.com/SirReinato'}
-                  data-telemetry={project.repo ? `repo:${project.id}` : 'github'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  📂 Repositório
-                </ActionButton>
-
-                {project.url && (
-                  <ActionButton
-                    href={project.url}
-                    data-telemetry={`site:${project.id}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    🌐 Visitar
-                  </ActionButton>
-                )}
-              </ButtonGroup>
+              {(project.repo || project.url) && (
+                <ButtonGroup>
+                  {project.repo && (
+                    <ActionButton
+                      href={project.repo}
+                      data-telemetry={`repo:${project.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      📂 Repositório
+                    </ActionButton>
+                  )}
+                  {project.url && (
+                    <ActionButton
+                      href={project.url}
+                      data-telemetry={`site:${project.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      🌐 Visitar
+                    </ActionButton>
+                  )}
+                </ButtonGroup>
+              )}
             </ModalBody>
           </ModalContainer>
         </Overlay>

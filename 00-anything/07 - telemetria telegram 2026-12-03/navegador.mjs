@@ -64,23 +64,30 @@ function setHidden(page, hidden) {
 
 try {
   const desktop = await openPage();
-  const card = desktop.page.getByRole('button', { name: 'Ver detalhes de Peças Mozi' });
+  const highlights = desktop.page.getByRole('region', { name: 'Projetos em destaque' });
+  assert.deepEqual(await highlights.getByRole('button').evaluateAll((buttons) =>
+    buttons.map((button) => button.getAttribute('aria-label'))), [
+    'Ver detalhes de N1 GuidePro',
+    'Ver detalhes de CVCerto',
+    'Ver detalhes de Livro de Receitas 3.0',
+  ]);
+  const card = highlights.getByRole('button', { name: 'Ver detalhes de N1 GuidePro' });
   await card.focus();
   await card.press('Enter');
   const closeModal = desktop.page.getByRole('button', { name: 'Fechar modal' });
   await closeModal.waitFor();
   await checkSend(desktop.page, () => desktop.page.clock.fastForward(1100));
-  assert.deepEqual(desktop.snapshots.at(-1).interactions, ['details:2']);
+  assert.deepEqual(desktop.snapshots.at(-1).interactions, ['details:0']);
   assert.equal(telegramCalls.at(-1).method, 'sendMessage');
 
   const repo = desktop.page.getByRole('link', { name: /Repositório/ });
   const site = desktop.page.getByRole('link', { name: /Visitar/ });
-  assert.equal(await repo.getAttribute('href'), 'https://github.com/SirReinato/pecasMozi');
-  assert.equal(await site.getAttribute('href'), 'https://pecas-mozi.vercel.app/');
+  assert.equal(await repo.getAttribute('href'), 'https://github.com/SirReinato/n1_guide_pro');
+  assert.equal(await site.getAttribute('href'), 'https://n1-guide-pro.vercel.app/');
   await repo.click();
   await site.click();
   await checkSend(desktop.page, () => desktop.page.clock.fastForward(1100));
-  assert.deepEqual(desktop.snapshots.at(-1).interactions, ['details:2', 'repo:2', 'site:2']);
+  assert.deepEqual(desktop.snapshots.at(-1).interactions, ['details:0', 'repo:0', 'site:0']);
   assert.equal(telegramCalls.at(-1).method, 'editMessageText');
   assert.equal(telegramCalls.at(-1).message_id, 42);
   await desktop.page.keyboard.press('Escape');
@@ -97,7 +104,20 @@ try {
   assert.ok(desktop.snapshots.at(-1).visibleSeconds - beforeHidden < 40);
   assert.ok(desktop.snapshots.at(-1).visibleSeconds - beforeHidden >= 28);
 
+  await highlights.getByRole('button', { name: 'Ver detalhes de CVCerto' }).click();
+  await desktop.page.getByRole('heading', { name: 'CVCerto' }).last().waitFor();
+  assert.equal(await repo.getAttribute('href'), 'https://github.com/SirReinato/CVCerto');
+  assert.equal(await site.count(), 0);
+  await desktop.page.keyboard.press('Escape');
+  await closeModal.waitFor({ state: 'hidden' });
+
   const mobile = await openPage(devices['Pixel 7']);
+  const cases = desktop.page.getByRole('region', { name: 'Estudos de caso' });
+  await cases.getByRole('button', { name: 'Ver detalhes de Peças Mozi' }).click();
+  await closeModal.waitFor();
+  assert.equal(await desktop.page.locator('a[data-telemetry="repo:2"], a[data-telemetry="site:2"]').count(), 0);
+  await desktop.page.keyboard.press('Escape');
+  await closeModal.waitFor({ state: 'hidden' });
   await mobile.page.getByRole('button', { name: 'Ver detalhes de N1 GuidePro' }).tap();
   await checkSend(mobile.page, () => mobile.page.clock.fastForward(1100));
   await mobile.page.getByRole('button', { name: 'Fechar modal' }).tap();
@@ -121,6 +141,10 @@ try {
     await mobile.page.clock.fastForward(1500);
   });
   assert.deepEqual(mobile.snapshots.at(-1).interactions, ['details:0', 'resume', 'contact']);
+  await mobile.page.getByRole('region', { name: 'Estudos de caso' })
+    .getByRole('button', { name: 'Ver detalhes de Guia Econômico' }).tap();
+  await mobile.page.getByRole('button', { name: 'Fechar modal' }).waitFor();
+  assert.equal(await mobile.page.locator('a[data-telemetry="repo:1"], a[data-telemetry="site:1"]').count(), 0);
 
   const privateVisit = await openPage({}, true);
   await privateVisit.page.getByRole('button', { name: 'Ver detalhes de Peças Mozi' }).click();

@@ -58,7 +58,7 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | --- | --- |
 | `index.html` e `src/main.jsx` | Metadados da página e montagem do React. |
 | `src/App.jsx` | `ThemeProvider`, estilos globais, estrutura da página, métricas da Vercel e montagem da coleta de visitas. |
-| `src/pages/` | `Hero` (`#home`) e `About` (`#about`) apresentam o perfil full-stack. `Portfolio` (`#portfolio`) mostra os projetos em destaque. |
+| `src/pages/` | `Hero` (`#home`) e `About` (`#about`) apresentam o perfil full-stack. `Portfolio` (`#portfolio`) agrupa destaques, estudos de caso e demais projetos. |
 | `src/components/` | Cabeçalho, menu responsivo, progresso de rolagem, cards, modal de projeto, animação de entrada e rodapé (`#contact`). |
 | `src/styles/theme.js` e `src/styles/GlobalStyles.js` | Tokens de design, breakpoints e estilos globais. |
 | `src/data/projects.json` | Catálogo local que alimenta a vitrine. |
@@ -75,7 +75,8 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 
 ## Conteúdo, componentes e estilos
 
-- Para incluir ou atualizar um projeto, edite `src/data/projects.json`. Mantenha um `id` numérico único e estável e siga os campos `nome`, `subtitulo`, `descricao`, `path`, `url` e `repo`. A ordem do JSON é a ordem da vitrine.
+- Para incluir ou atualizar um projeto, edite `src/data/projects.json`. Mantenha um `id` numérico único e estável e siga os campos `nome`, `subtitulo`, `descricao` e `path`. Use `grupo` com `destaque` ou `estudo-de-caso` para os grupos especiais. Cada grupo segue a ordem do catálogo. `url` e `repo` são opcionais e criam ações no modal quando presentes.
+- O PDF e a vitrine destacam N1 GuidePro, CVCerto e Livro de Receitas 3.0 nessa ordem. CVCerto apresenta a stack e o repositório público. Peças Mozi e Guia Econômico ficam em Estudos de caso, com as descrições no modal.
 - Coloque as capas em `public/portfolio/` e use `path` no formato `/portfolio/arquivo.png`, com a capitalização exata do arquivo. Confira a capa e os destinos dos links no card e no modal. O currículo apontado pelo cabeçalho e pelo Hero é `public/curriculo-renato-franca.pdf`. Mantenha a cópia pública `public/cv-renato-franca.pdf` idêntica e alinhe os destaques do PDF à ordem de `src/data/projects.json`.
 - Os links de currículo do cabeçalho desktop, do menu mobile e do Hero usam `download` com o mesmo nome de arquivo.
 - Siga a organização em PascalCase com arquivo de mesmo nome, como `ProjectCard/ProjectCard.jsx`. Mantenha o conteúdo visível ao visitante em português do Brasil e preserve a identidade visual do portfólio.
@@ -111,3 +112,4 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | 2026-12-03 | Telemetria de tempo visível e interações do portfólio com resumo por visita no Telegram, configuração server-side e validação da API. |
 | 2026-12-03 | Adaptação da telemetria para o Worker portfolioking no domínio francalabs.dev, com Web Crypto, assets estáticos e limite de requisições. |
 | 2026-12-03 | Atualização do e-mail profissional e do endereço canônico do portfólio nos dois PDFs do currículo. |
+| 2026-12-03 | N1 GuidePro, CVCerto e Livro de Receitas 3.0 nos destaques do currículo e da vitrine. Peças Mozi e Guia Econômico em Estudos de caso, com os repositórios privados fora do catálogo. |
