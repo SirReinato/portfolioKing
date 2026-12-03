@@ -79,7 +79,7 @@ src/
 ## 🚀 Como Executar Localmente
 
 ### Pré-requisitos
-- [Node.js](https://nodejs.org/) (versão 18 ou superior recomendada)
+- [Node.js](https://nodejs.org/) 22, conforme `.nvmrc`
 - Gerenciador de pacotes `npm`
 
 ### Passo a Passo
@@ -111,6 +111,23 @@ src/
    ```
 
 ---
+
+## Telemetria do portfólio
+
+O site mede o tempo com a página visível e registra quais projetos tiveram os detalhes abertos, quais links de site e repositório foram clicados e se houve clique no currículo, e-mail, GitHub ou LinkedIn. Os cliques de cada tipo aparecem uma vez por visita. Uma visita corresponde a um carregamento da página, com pausa quando a aba fica oculta. O tempo indica visibilidade, inclusive se a página ficar aberta sem interação.
+
+A função `/api/telemetria` cria uma mensagem no Telegram e edita a mesma mensagem com as atualizações. O cliente envia atualizações a cada 30 segundos com a página visível, após novos cliques ou ao ocultar a página. Visitas com menos de cinco segundos e sem cliques ficam de fora. O envio no fechamento depende do navegador e da rede. O comprovante usado para edição expira em 24 horas e fica na memória da página.
+
+Essa coleta respeita Do Not Track e Global Privacy Control. O resumo leva horário de registro, tempo visível e eventos predefinidos. O fluxo dispensa cookies, armazenamento local, IP, localização, referrer e identificador reutilizável do visitante.
+
+### Ativação na Vercel
+
+1. Gere o token no BotFather. Abra o chat de destino e envie `/start` ao bot ou dê ao bot permissão de publicação no grupo ou canal.
+2. Obtenha o ID do destino com `getUpdates`, conforme a [documentação da Bot API](https://core.telegram.org/bots/api#getupdates), e configure `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` e `TELEMETRY_ORIGIN` nas variáveis de **Production** do projeto Vercel. Use o domínio canônico com HTTPS e sem barra final, como `https://renato-franca.vercel.app`. O arquivo `.env.example` contém valores de exemplo.
+3. Configure um limite por IP para `POST /api/telemetria` no [Vercel Firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting), considerando as atualizações periódicas. A validação de origem protege contra chamadas de outros sites no navegador. O limite de borda protege o bot contra excesso de chamadas diretas.
+4. Após o deploy, abra a URL canônica e clique em um projeto. Confira se o bot publica o resumo e edita a mesma mensagem ao receber as próximas interações.
+
+A função fica inativa quando falta configuração. O Vite desativa a coleta em `npm run dev`, e `npm run preview` serve somente os arquivos do build. Os testes da API usam um Telegram simulado.
 
 ## Mapa do código
 

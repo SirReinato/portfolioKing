@@ -126,7 +126,7 @@ const CardSubtitle = styled.p`
    Componente ProjectCard
    ============================ */
 
-const ProjectCard = ({ path, nome, subtitulo, onClick, spotlight = false }) => {
+const ProjectCard = ({ projectId, path, nome, subtitulo, onClick, spotlight = false }) => {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const handlePointerMove = useCallback((event) => {
@@ -180,13 +180,19 @@ const ProjectCard = ({ path, nome, subtitulo, onClick, spotlight = false }) => {
         <CardSubtitle>{subtitulo}</CardSubtitle>
       </CardContent>
       {onClick && (
-        <CardActionStl type="button" aria-label={`Ver detalhes de ${nome}`} onClick={onClick} />
+        <CardActionStl
+          type="button"
+          aria-label={`Ver detalhes de ${nome}`}
+          data-telemetry={`details:${projectId}`}
+          onClick={onClick}
+        />
       )}
     </CardContainerStl>
   );
 };
 
 ProjectCard.propTypes = {
+  projectId: PropTypes.number.isRequired,
   path: PropTypes.string.isRequired,
   nome: PropTypes.string.isRequired,
   subtitulo: PropTypes.string,
