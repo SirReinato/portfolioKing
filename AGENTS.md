@@ -110,3 +110,4 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | 2026-11-26 | Download direto do currículo no cabeçalho desktop e mobile, alinhado ao Hero. |
 | 2026-12-03 | Telemetria de tempo visível e interações do portfólio com resumo por visita no Telegram, configuração server-side e validação da API. |
 | 2026-12-03 | Adaptação da telemetria para o Worker portfolioking no domínio francalabs.dev, com Web Crypto, assets estáticos e limite de requisições. |
+| 2026-12-03 | Atualização do e-mail profissional e do endereço canônico do portfólio nos dois PDFs do currículo. |

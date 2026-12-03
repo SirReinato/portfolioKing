@@ -40,6 +40,7 @@ O título do Hero tem uma passagem de brilho em Full-Stack. Na vitrine, o card d
 - **Guia Econômico** integra um painel financeiro a autenticação, persistência e entrada de despesas por webhook.
 
 O cabeçalho (desktop e mobile) e o Hero baixam diretamente o currículo em PDF, com o perfil full-stack e os mesmos três projetos em destaque, na ordem da vitrine.
+No PDF, o endereço do portfólio é `https://francalabs.dev` e o e-mail profissional é `rfranca.lima@francalabs.dev`.
 
 ## 🛠️ Tecnologias Utilizadas
 
