@@ -115,6 +115,7 @@ const Header = () => {
               key={link.label}
               href={link.href}
               download={link.download}
+              data-telemetry={link.download ? 'resume' : undefined}
               target={link.external && !link.download ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
               $active={!link.external && activeSection === link.href.replace('#', '')}
@@ -168,6 +169,7 @@ const Header = () => {
                   key={link.label}
                   href={link.href}
                   download={link.download}
+                  data-telemetry={link.download ? 'resume' : undefined}
                   target={link.external && !link.download ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
                   $active={!link.external && activeSection === link.href.replace('#', '')}

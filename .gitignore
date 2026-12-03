@@ -12,6 +12,10 @@ dist
 dist-ssr
 /graphify-out/
 *.local
+.env*
+!.env.example
+/.wrangler/
+.dev.vars*
 
 # Editor directories and files
 .vscode/*

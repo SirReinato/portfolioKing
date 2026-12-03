@@ -137,6 +137,7 @@ const Portfolio = () => {
           {projects.map((project) => (
             <motion.div key={project.id} variants={cardVariants}>
               <ProjectCard
+                projectId={project.id}
                 path={project.path}
                 nome={project.nome}
                 subtitulo={project.subtitulo}

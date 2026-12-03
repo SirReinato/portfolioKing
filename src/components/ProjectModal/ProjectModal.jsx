@@ -259,6 +259,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
               <ButtonGroup>
                 <ActionButton
                   href={project.repo || 'https://github.com/SirReinato'}
+                  data-telemetry={project.repo ? `repo:${project.id}` : 'github'}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -268,6 +269,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
                 {project.url && (
                   <ActionButton
                     href={project.url}
+                    data-telemetry={`site:${project.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -287,6 +289,7 @@ ProjectModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   project: PropTypes.shape({
+    id: PropTypes.number.isRequired,
     nome: PropTypes.string.isRequired,
     subtitulo: PropTypes.string,
     descricao: PropTypes.string,

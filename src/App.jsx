@@ -9,9 +9,12 @@ import Hero from './pages/Hero/Hero';
 import About from './pages/About/About';
 import Portfolio from './pages/Portfolio/Portfolio';
 import Footer from './components/Footer/Footer';
+import useVisitTelemetry from './telemetry/useVisitTelemetry';
 
 // Componente principal — single page com scroll, métricas e analytics da Vercel
 const App = () => {
+  useVisitTelemetry();
+
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyles />

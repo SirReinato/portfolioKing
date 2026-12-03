@@ -518,6 +518,7 @@ const Hero = () => {
               <SecondaryButton
                 href="/curriculo-renato-franca.pdf"
                 download="curriculo-renato-franca.pdf"
+                data-telemetry="resume"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
@@ -538,6 +539,7 @@ const Hero = () => {
               {/* GitHub */}
               <SocialLink
                 href="https://github.com/SirReinato"
+                data-telemetry="github"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.15, y: -3 }}
@@ -552,6 +554,7 @@ const Hero = () => {
               {/* LinkedIn */}
               <SocialLink
                 href="https://www.linkedin.com/in/renato-fran%C3%A7a-0014b3195/"
+                data-telemetry="linkedin"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.15, y: -3 }}

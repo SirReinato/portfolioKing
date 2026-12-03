@@ -122,8 +122,7 @@ const StarBorderStl = styled(SocialLinkStl)`
   }
 `;
 
-// Texto de copyright
-const Copyright = styled.p`
+const FooterNoteStl = styled.p`
   font-family: ${({ theme }) => theme.fonts.body};
   font-size: 0.875rem;
   color: ${({ theme }) => theme.colors.text};
@@ -139,16 +138,19 @@ const socialData = [
   {
     href: 'https://github.com/SirReinato',
     label: 'GitHub',
+    telemetry: 'github',
     icon: <GitHubIcon />,
   },
   {
     href: 'https://www.linkedin.com/in/renato-fran%C3%A7a-0014b3195/',
     label: 'LinkedIn',
+    telemetry: 'linkedin',
     icon: <LinkedInIcon />,
   },
   {
     href: `mailto:${contactEmail}`,
     label: `Enviar e-mail para ${contactEmail}`,
+    telemetry: 'contact',
     icon: <EmailIcon />,
   },
 ];
@@ -176,6 +178,7 @@ const Footer = () => {
                 <LinkStl
                   key={social.label}
                   href={social.href}
+                  data-telemetry={social.telemetry}
                   target={isEmail ? '_self' : '_blank'}
                   rel="noopener noreferrer"
                   aria-label={social.label}
@@ -192,9 +195,12 @@ const Footer = () => {
             })}
           </SocialLinks>
 
-          <Copyright>
+          <FooterNoteStl>
+            Este site pode registrar o tempo com a página visível e cliques nos projetos e links.
+          </FooterNoteStl>
+          <FooterNoteStl>
             © 2024 Renato França. Todos os direitos reservados.
-          </Copyright>
+          </FooterNoteStl>
         </FooterContent>
       </AnimatedSection>
     </FooterSection>
