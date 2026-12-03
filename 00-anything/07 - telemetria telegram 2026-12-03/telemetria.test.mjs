@@ -1,16 +1,18 @@
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import handler from '../../api/telemetria.js';
+import worker from '../../.wrangler/telemetry-test/index.js';
 
 const origin = 'https://portfolio.example.com';
 const snapshot = { visibleSeconds: 68, interactions: ['details:2', 'repo:2', 'resume'] };
 const originalFetch = globalThis.fetch;
-const env = {
+const config = {
   TELEMETRY_ORIGIN: origin,
   TELEGRAM_BOT_TOKEN: '0000000:test',
   TELEGRAM_CHAT_ID: '-1234',
 };
 let calls;
+let env;
+const handler = { fetch: (request) => worker.fetch(request, env) };
 
 function request(payload = snapshot, headers = {}) {
   return new Request(origin + '/api/telemetria', {
@@ -21,7 +23,7 @@ function request(payload = snapshot, headers = {}) {
 }
 
 beforeEach(() => {
-  Object.assign(process.env, env);
+  env = { ...config };
   calls = [];
   globalThis.fetch = async (url, options) => {
     calls.push([url.split('/').at(-1), JSON.parse(options.body)]);
@@ -31,7 +33,6 @@ beforeEach(() => {
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
-  for (const key of Object.keys(env)) delete process.env[key];
 });
 
 test('envia um resumo em texto e edita a mesma mensagem com o comprovante', async () => {
@@ -64,7 +65,7 @@ test('rejeita origem, comprovante, eventos, duração e tamanho inválidos', asy
 test('fica inativa sem configuração e respeita preferências de privacidade', async () => {
   assert.equal((await handler.fetch(request(snapshot, { 'sec-gpc': '1' }))).status, 204);
   assert.equal((await handler.fetch(request(snapshot, { dnt: '1' }))).status, 204);
-  delete process.env.TELEGRAM_CHAT_ID;
+  delete env.TELEGRAM_CHAT_ID;
   assert.equal((await handler.fetch(request())).status, 204);
   assert.equal(calls.length, 0);
 });

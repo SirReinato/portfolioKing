@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import handler from '../../api/telemetria.js';
+import worker from '../../.wrangler/telemetry-test/index.js';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require(process.env.PLAYWRIGHT_PACKAGE || 'playwright');
 const origin = process.env.TELEMETRY_TEST_ORIGIN || 'http://127.0.0.1:4173';
 const telegramCalls = [];
-Object.assign(process.env, {
+const env = {
   TELEMETRY_ORIGIN: origin,
   TELEGRAM_BOT_TOKEN: '0000000:test',
   TELEGRAM_CHAT_ID: '-1234',
-});
+};
 globalThis.fetch = async (url, options) => {
   telegramCalls.push({ method: url.split('/').at(-1), ...JSON.parse(options.body) });
   return Response.json({ ok: true, result: { message_id: 42 } });
@@ -27,11 +27,11 @@ async function openPage(options = {}, privateVisit = false) {
   await context.route('**/api/telemetria', async (route) => {
     const request = route.request();
     snapshots.push(request.postDataJSON());
-    const response = await handler.fetch(new Request(request.url(), {
+    const response = await worker.fetch(new Request(request.url(), {
       method: request.method(),
       headers: await request.allHeaders(),
       body: request.postData(),
-    }));
+    }), env);
     await route.fulfill({ status: response.status, body: await response.text() });
   });
 
@@ -104,10 +104,22 @@ try {
   await mobile.page.getByRole('button', { name: 'Fechar modal' }).waitFor({ state: 'hidden' });
   await mobile.page.getByRole('button', { name: 'Abrir menu' }).tap();
   const resume = mobile.page.getByRole('navigation').getByRole('link', { name: 'Download CV' });
-  const [download] = await Promise.all([mobile.page.waitForEvent('download'), resume.tap()]);
+  const downloadEvent = mobile.page.waitForEvent('download');
+  await checkSend(mobile.page, async () => {
+    await resume.tap();
+    await mobile.page.clock.fastForward(1500);
+  });
+  const download = await downloadEvent;
   assert.equal(download.suggestedFilename(), 'curriculo-renato-franca.pdf');
-  await mobile.page.locator('a[data-telemetry="contact"]').tap();
-  await checkSend(mobile.page, () => mobile.page.clock.fastForward(1100));
+  assert.deepEqual(mobile.snapshots.at(-1).interactions, ['details:0', 'resume']);
+  const contact = mobile.page.locator('a[data-telemetry="contact"]');
+  await contact.evaluate((element) => {
+    element.addEventListener('click', (event) => event.preventDefault(), { once: true });
+  });
+  await checkSend(mobile.page, async () => {
+    await contact.tap();
+    await mobile.page.clock.fastForward(1500);
+  });
   assert.deepEqual(mobile.snapshots.at(-1).interactions, ['details:0', 'resume', 'contact']);
 
   const privateVisit = await openPage({}, true);

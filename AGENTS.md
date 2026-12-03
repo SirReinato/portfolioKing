@@ -1,6 +1,6 @@
 # AGENTS.md — portfolioKing
 
-Guia para trabalhar no portfólio profissional de Renato França. O projeto é uma página única estática em JavaScript/JSX (ES modules), com React 18, Vite 5, styled-components 6 e Framer Motion 11. O deploy usa Vercel, com Web Analytics e Speed Insights montados em `src/App.jsx`.
+Guia para trabalhar no portfólio profissional de Renato França. O projeto é uma página única estática em JavaScript/JSX (ES modules), com React 18, Vite 5, styled-components 6 e Framer Motion 11. O domínio `francalabs.dev` é servido pelo Cloudflare Worker `portfolioking`. Os componentes Web Analytics e Speed Insights da Vercel estão montados em `src/App.jsx`.
 
 ## Regras obrigatórias
 
@@ -63,14 +63,14 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | `src/styles/theme.js` e `src/styles/GlobalStyles.js` | Tokens de design, breakpoints e estilos globais. |
 | `src/data/projects.json` | Catálogo local que alimenta a vitrine. |
 | `src/telemetry/` | Tempo de página visível e interações predefinidas por carregamento. |
-| `api/telemetria.js` e `.env.example` | Vercel Function que valida os resumos, envia e edita a mensagem no Telegram. Exemplo de configuração server-side. |
+| `worker/index.js`, `wrangler.jsonc` e `.env.example` | Cloudflare Worker, roteamento dos assets e configuração server-side da rota que envia e edita o resumo no Telegram. |
 | `public/` | Arquivos servidos a partir da raiz do site, incluindo capas, avatar e currículo. |
 | `.codex/config.toml` e `components.json` | MCP shadcn do projeto e catálogo `@react-bits` para consulta de componentes. |
 
 - A navegação usa âncoras nativas e o `IntersectionObserver` do `Header` para marcar a seção ativa. Ao editar a navegação, confira os `href` e os `id` juntos. Mantenha o link Sobre apontando para `#about` nos menus desktop e mobile.
 - `Portfolio.jsx` mantém o projeto selecionado e controla a abertura do `ProjectModal`. Em mudanças nesse fluxo, preserve o fechamento por botão, clique no fundo e Escape, a animação de saída e a liberação da rolagem.
 - O Spotlight do `ProjectCard` fica reservado a Peças Mozi (ID `2`). Os cards abrem os detalhes por clique, toque e teclado. Preserve o foco visível no controle do card.
-- A SPA usa âncoras e mantém o catálogo em arquivos locais. A telemetria usa uma Vercel Function sem banco, com `TELEMETRY_ORIGIN`, `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` no servidor. Qualquer valor com prefixo `VITE_` fica exposto no cliente.
+- A SPA usa âncoras e mantém o catálogo em arquivos locais. O Worker serve os assets de `dist/` e executa `POST /api/telemetria`. A configuração `TELEMETRY_ORIGIN` fica no Wrangler e `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` são Secrets do Worker. Qualquer valor com prefixo `VITE_` fica exposto no cliente.
 - Use `data-telemetry` nos controles registrados. Os projetos usam `details:<id>`, `site:<id>` e `repo:<id>`. A API valida os IDs pelo catálogo. Preserve a preferência DNT/GPC, o cronômetro pausado com a aba oculta e o comprovante assinado em memória.
 
 ## Conteúdo, componentes e estilos
@@ -109,3 +109,4 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | 2026-11-25 | Atualização do currículo baixável para o perfil full-stack, com Peças Mozi, N1 GuidePro e Guia Econômico na ordem da vitrine. |
 | 2026-11-26 | Download direto do currículo no cabeçalho desktop e mobile, alinhado ao Hero. |
 | 2026-12-03 | Telemetria de tempo visível e interações do portfólio com resumo por visita no Telegram, configuração server-side e validação da API. |
+| 2026-12-03 | Adaptação da telemetria para o Worker portfolioking no domínio francalabs.dev, com Web Crypto, assets estáticos e limite de requisições. |

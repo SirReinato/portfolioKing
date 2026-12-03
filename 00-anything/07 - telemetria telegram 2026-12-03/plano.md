@@ -22,6 +22,6 @@ Linear: time SIR identificado. Criação da issue recusada pelo limite do plano 
 
 ## Validação local
 
-- Use o Node.js 22 para executar `node --test "<pasta>/telemetria.test.mjs"`. A API usa respostas simuladas da Bot API.
+- Use o Node.js 22. Após `npm run build`, gere o Worker com `npx wrangler@4.170.0 deploy --dry-run --outdir .wrangler/telemetry-test` e execute `node --test "<pasta>/telemetria.test.mjs"`. A API usa respostas simuladas da Bot API.
 - Para o teste de navegador, execute `npm run build` e sirva o resultado com `npm run preview -- --host 127.0.0.1 --port 4173`. Execute `node "<pasta>/navegador.mjs"` com Playwright e Chromium disponíveis. Se o pacote estiver fora do projeto, use `PLAYWRIGHT_PACKAGE` para apontar para ele. O Playwright respeita `PLAYWRIGHT_BROWSERS_PATH` e aceita um executável instalado via `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
 - O teste de navegador valida teclado, toque, links dos projetos, download mobile, tempo com a página visível e Global Privacy Control. O endpoint simulado usa a mesma função de produção e o Telegram simulado recebe a criação e a edição do resumo.

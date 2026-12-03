@@ -4,13 +4,13 @@
 
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-2.0.0-63C1A4?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-ativo%20%26%20modernizado-B6EADA?style=for-the-badge)
-![Deploy](https://img.shields.io/badge/deploy-vercel-06022F?style=for-the-badge&logo=vercel)
+![Deploy](https://img.shields.io/badge/deploy-cloudflare-06022F?style=for-the-badge&logo=cloudflare)
 
 <p align="center">
   <b>Portfólio de Renato França, desenvolvedor full-stack com forte experiência em front-end, integrações e automação.</b>
 </p>
 
-[🌐 Acessar Portfólio Online](https://renato-franca.vercel.app/) • [💼 LinkedIn](https://www.linkedin.com/in/renato-fran%C3%A7a-0014b3195/) • [🐙 GitHub](https://github.com/SirReinato)
+[🌐 Acessar Portfólio Online](https://francalabs.dev/) • [💼 LinkedIn](https://www.linkedin.com/in/renato-fran%C3%A7a-0014b3195/) • [🐙 GitHub](https://github.com/SirReinato)
 
 </div>
 
@@ -116,18 +116,18 @@ src/
 
 O site mede o tempo com a página visível e registra quais projetos tiveram os detalhes abertos, quais links de site e repositório foram clicados e se houve clique no currículo, e-mail, GitHub ou LinkedIn. Os cliques de cada tipo aparecem uma vez por visita. Uma visita corresponde a um carregamento da página, com pausa quando a aba fica oculta. O tempo indica visibilidade, inclusive se a página ficar aberta sem interação.
 
-A função `/api/telemetria` cria uma mensagem no Telegram e edita a mesma mensagem com as atualizações. O cliente envia atualizações a cada 30 segundos com a página visível, após novos cliques ou ao ocultar a página. Visitas com menos de cinco segundos e sem cliques ficam de fora. O envio no fechamento depende do navegador e da rede. O comprovante usado para edição expira em 24 horas e fica na memória da página.
+O Worker atende `/api/telemetria`, cria uma mensagem no Telegram e edita a mesma mensagem com as atualizações. O cliente envia atualizações a cada 30 segundos com a página visível, após novos cliques ou ao ocultar a página. Visitas com menos de cinco segundos e sem cliques ficam de fora. O envio no fechamento depende do navegador e da rede. O comprovante usado para edição expira em 24 horas e fica na memória da página.
 
-Essa coleta respeita Do Not Track e Global Privacy Control. O resumo leva horário de registro, tempo visível e eventos predefinidos. O fluxo dispensa cookies, armazenamento local, IP, localização, referrer e identificador reutilizável do visitante.
+Essa coleta respeita Do Not Track e Global Privacy Control. O resumo leva horário de registro, tempo visível e eventos predefinidos. O fluxo dispensa cookies, armazenamento local, localização, referrer e identificador reutilizável do visitante. O binding de rate limit usa o IP apenas para limitar chamadas ao endpoint. O IP fica fora do resumo enviado ao Telegram.
 
-### Ativação na Vercel
+### Ativação no Cloudflare Worker
 
 1. Gere o token no BotFather. Abra o chat de destino e envie `/start` ao bot ou dê ao bot permissão de publicação no grupo ou canal.
-2. Obtenha o ID do destino com `getUpdates`, conforme a [documentação da Bot API](https://core.telegram.org/bots/api#getupdates), e configure `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` e `TELEMETRY_ORIGIN` nas variáveis de **Production** do projeto Vercel. Use o domínio canônico com HTTPS e sem barra final, como `https://renato-franca.vercel.app`. O arquivo `.env.example` contém valores de exemplo.
-3. Configure um limite por IP para `POST /api/telemetria` no [Vercel Firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting), considerando as atualizações periódicas. A validação de origem protege contra chamadas de outros sites no navegador. O limite de borda protege o bot contra excesso de chamadas diretas.
-4. Após o deploy, abra a URL canônica e clique em um projeto. Confira se o bot publica o resumo e edita a mesma mensagem ao receber as próximas interações.
+2. Obtenha o ID do destino com `getUpdates`. Cadastre `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` como Secrets em **Workers & Pages → portfolioking → Settings → Variables and Secrets**. [Documentação da Bot API](https://core.telegram.org/bots/api#getupdates)
+3. Execute `npm run build` e `npx wrangler@4.170.0 deploy` com acesso à conta do Worker. O `wrangler.jsonc` define o domínio `francalabs.dev`, a origem permitida e o limite de requisições por IP para a rota. [Rate Limiting no Cloudflare Workers](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+4. Abra `https://francalabs.dev` e clique em um projeto. Confira se o bot publica o resumo e edita a mesma mensagem ao receber as próximas interações.
 
-A função fica inativa quando falta configuração. O Vite desativa a coleta em `npm run dev`, e `npm run preview` serve somente os arquivos do build. Os testes da API usam um Telegram simulado.
+A rota fica inativa quando faltam credenciais. O Vite desativa a coleta em `npm run dev`, e `npm run preview` serve somente os arquivos do build. Para testar o Worker localmente, gere o build e use `npx wrangler@4.170.0 dev`. O arquivo `.env.example` documenta os nomes das variáveis locais. Os testes da API usam um Telegram simulado.
 
 ## Mapa do código
 
