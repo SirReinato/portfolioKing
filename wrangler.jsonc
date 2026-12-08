@@ -15,7 +15,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/telemetria",
-      "/api/epro/acessos"
+      "/api/epro/acessos",
+      "/api/epro/backup"
     ]
   },
   "vars": {

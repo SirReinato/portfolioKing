@@ -121,3 +121,5 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 A rota privada do painel usa `EPRO_READ_TOKEN` e retorna somente data, total diário e horário do último registro.
 
 Os detalhes do último acesso acompanham o total no painel privado. O N1 envia contagens de buscas, consultas à IA e contribuições.
+
+O painel consulta `GET /api/epro/backup` para saber a data confirmada do último backup no Drive. O publicador usa `EPRO_BACKUP_WRITE_TOKEN` para gravar apenas o horário validado.

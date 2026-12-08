@@ -1,4 +1,4 @@
-import { readPanel } from './panel.js';
+import { backupPanel, readPanel } from './panel.js';
 export { PanelCounter } from './panel.js';
 
 import projects from '../src/data/projects.json';
@@ -116,6 +116,7 @@ function empty(status, headers) {
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
+    if (path === '/api/epro/backup') return backupPanel(request, env);
     if (path === '/api/epro/acessos') return readPanel(request, env);
     if (path !== '/api/telemetria') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return empty(405, { Allow: 'POST' });
