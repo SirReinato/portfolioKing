@@ -1,3 +1,6 @@
+import { readPanel } from './panel.js';
+export { PanelCounter } from './panel.js';
+
 import projects from '../src/data/projects.json';
 import {
   maxVisibleSeconds, minVisitSeconds, projectActions, visitActions,
@@ -107,8 +110,10 @@ function empty(status, headers) {
 }
 
 export default {
-  async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/api/telemetria') return env.ASSETS.fetch(request);
+  async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    if (path === '/api/epro/acessos') return readPanel(request, env);
+    if (path !== '/api/telemetria') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return empty(405, { Allow: 'POST' });
 
     const config = {
@@ -160,6 +165,10 @@ export default {
 
       const messageId = result.result?.message_id;
       if (!Number.isSafeInteger(messageId) || messageId <= 0) return empty(502);
+      if (env.EPRO_COUNTER) {
+        ctx.waitUntil(env.EPRO_COUNTER.getByName('portfolio').record(messageId, now)
+          .catch(() => console.error('Portfolio visit counter write failed')));
+      }
       const value = `${messageId}.${now}`;
       return Response.json({ receipt: `${value}.${await signReceipt(value, config)}` }, {
         headers: { 'Cache-Control': 'no-store' },
