@@ -8,10 +8,18 @@ export class PanelCounter extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS visits (id TEXT PRIMARY KEY, at INTEGER NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS visit_details (id TEXT PRIMARY KEY, updated INTEGER NOT NULL, payload TEXT NOT NULL)');
   }
 
-  async record(messageId, now) {
-    this.sql.exec('INSERT OR IGNORE INTO visits VALUES (?, ?)', String(messageId), now);
+  async record(messageId, issuedAt, updatedAt, details) {
+    const id = String(messageId);
+    this.ctx.storage.transactionSync(() => {
+      this.sql.exec('INSERT OR IGNORE INTO visits VALUES (?, ?)', id, issuedAt);
+      this.sql.exec(
+        'INSERT INTO visit_details VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET updated = excluded.updated, payload = excluded.payload WHERE excluded.updated >= visit_details.updated',
+        id, updatedAt, JSON.stringify(details),
+      );
+    });
   }
 
   async read(now) {
@@ -19,7 +27,12 @@ export class PanelCounter extends DurableObject {
     const start = Date.parse(date + 'T00:00:00-03:00');
     const row = this.sql.exec('SELECT COUNT(*) AS total, MAX(at) AS latest FROM visits WHERE at >= ? AND at < ?',
       start, start + 86400000).one();
-    return {date, total: row.total, latest: row.latest === null ? null : new Date(row.latest).toISOString()};
+    const saved = this.sql.exec(
+      'SELECT d.payload FROM visits v LEFT JOIN visit_details d ON v.id = d.id WHERE v.at >= ? AND v.at < ? ORDER BY v.at DESC, v.id DESC LIMIT 1',
+      start, start + 86400000,
+    ).toArray()[0];
+    return {date, total: row.total, latest: row.latest === null ? null : new Date(row.latest).toISOString(),
+      details: saved?.payload ? JSON.parse(saved.payload) : null};
   }
 }
 

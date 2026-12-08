@@ -56,7 +56,7 @@ async function readReceipt(receipt, config, now) {
   return { messageId: Number(messageId), issuedAt };
 }
 
-function formatSummary({ visibleSeconds, interactions }, issuedAt) {
+function describeVisit({ visibleSeconds, interactions }) {
   const events = new Set(interactions);
   const minutes = Math.floor(visibleSeconds / 60);
   const seconds = visibleSeconds % 60;
@@ -64,18 +64,22 @@ function formatSummary({ visibleSeconds, interactions }, issuedAt) {
     const actions = Object.entries(projectActions)
       .filter(([action]) => events.has(`${action}:${id}`))
       .map(([, label]) => label);
-    return actions.length ? [`• ${nome} — ${actions.join(', ')}`] : [];
+    return actions.length ? [{name: nome, actions}] : [];
   });
   const otherLines = Object.entries(visitActions)
     .filter(([action]) => events.has(action))
-    .map(([, label]) => `• ${label}`);
+    .map(([, label]) => label);
+  return {visibleSeconds, minutes, seconds, projects: projectLines, otherClicks: otherLines};
+}
+
+function formatSummary({minutes, seconds, projects: projectLines, otherClicks: otherLines}, issuedAt) {
 
   return [
     '📊 Visita ao portfólio',
     `Registro em ${brazilianDate.format(issuedAt)} (Brasília)`,
     `Tempo com a página visível: ${minutes} min ${seconds} s`,
-    ...(projectLines.length ? ['', 'Projetos', ...projectLines] : []),
-    ...(otherLines.length ? ['', 'Outros cliques', ...otherLines] : []),
+    ...(projectLines.length ? ['', 'Projetos', ...projectLines.map(({name, actions}) => `• ${name} — ${actions.join(', ')}`)] : []),
+    ...(otherLines.length ? ['', 'Outros cliques', ...otherLines.map((label) => `• ${label}`)] : []),
   ].join('\n');
 }
 
@@ -144,9 +148,10 @@ export default {
     }
 
     const method = registration ? 'editMessageText' : 'sendMessage';
+    const details = describeVisit(snapshot);
     const payload = {
       chat_id: config.chatId,
-      text: formatSummary(snapshot, registration?.issuedAt ?? now),
+      text: formatSummary(details, registration?.issuedAt ?? now),
       ...(registration && { message_id: registration.messageId }),
     };
 
@@ -161,14 +166,13 @@ export default {
       const unchanged = registration && response.status === 400 &&
         result.description?.startsWith('Bad Request: message is not modified');
       if (!unchanged && (!response.ok || !result.ok)) return empty(502);
-      if (registration) return empty(200);
-
-      const messageId = result.result?.message_id;
+      const messageId = registration?.messageId ?? result.result?.message_id;
       if (!Number.isSafeInteger(messageId) || messageId <= 0) return empty(502);
       if (env.EPRO_COUNTER) {
-        ctx.waitUntil(env.EPRO_COUNTER.getByName('portfolio').record(messageId, now)
+        ctx.waitUntil(env.EPRO_COUNTER.getByName('portfolio').record(messageId, registration?.issuedAt ?? now, now, details)
           .catch(() => console.error('Portfolio visit counter write failed')));
       }
+      if (registration) return empty(200);
       const value = `${messageId}.${now}`;
       return Response.json({ receipt: `${value}.${await signReceipt(value, config)}` }, {
         headers: { 'Cache-Control': 'no-store' },
