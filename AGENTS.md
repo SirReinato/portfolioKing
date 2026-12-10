@@ -115,3 +115,11 @@ Use Node.js 22, conforme `.nvmrc`. O mínimo declarado no `package.json` é Node
 | 2026-12-03 | Atualização do e-mail profissional e do endereço canônico do portfólio nos dois PDFs do currículo. |
 | 2026-12-03 | N1 GuidePro, CVCerto e Livro de Receitas 3.0 nos destaques do currículo e da vitrine. Peças Mozi e Guia Econômico em Estudos de caso, com os repositórios privados fora do catálogo. |
 | 2026-12-03 | Correção do deploy automático do Workers Builds para usar o wrangler.jsonc versionado e manter a rota e os Secrets da telemetria. |
+
+### 2026-12-08 · Painel do E Pro
+
+A rota privada do painel usa `EPRO_READ_TOKEN` e retorna somente data, total diário e horário do último registro.
+
+Os detalhes do último acesso acompanham o total no painel privado. O N1 envia contagens de buscas, consultas à IA e contribuições.
+
+O painel consulta `GET /api/epro/backup` para saber a data confirmada do último backup no Drive. O publicador usa `EPRO_BACKUP_WRITE_TOKEN` para gravar apenas o horário validado.

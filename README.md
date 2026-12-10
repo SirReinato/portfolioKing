@@ -152,3 +152,7 @@ Essa configuração permite consultar o catálogo. Ao incorporar um item, revise
 ---
 
 <p align="center">Desenvolvido com 💙 e React por Renato França</p>
+
+## Acessos no painel E Pro
+
+O Worker registra uma visita quando o Telegram confirma a criação da mensagem. A atualização da mensagem não incrementa o contador. A rota `GET /api/epro/acessos` retorna data em Brasília, total e horário do último registro. Configure `EPRO_READ_TOKEN` como segredo do Worker.
